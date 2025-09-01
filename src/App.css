@@ -1,0 +1,432 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  overflow: hidden;
+}
+
+.app {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh; /* Dynamic viewport height for mobile */
+  min-height: -webkit-fill-available;
+  background: linear-gradient(135deg, #0a0a1f 0%, #1a1a3a 50%, #2d1b4d 100%);
+  position: relative;
+  cursor: crosshair;
+  user-select: none;
+  touch-action: manipulation;
+  overflow: hidden;
+}
+
+/* Starfield */
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 130px 80px, #fff, transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+.stars2 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(1px 1px at 40px 60px, #fff, transparent),
+    radial-gradient(2px 2px at 170px 90px, #fff, transparent);
+  background-repeat: repeat;
+  background-size: 300px 150px;
+  animation: twinkle 2s ease-in-out infinite alternate-reverse;
+}
+
+.stars3 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+.game-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 1000;
+  color: #00ff88;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.score {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 2px solid #00ff88;
+}
+
+.timer {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 2px solid #ff3388;
+  color: #ff3388;
+}
+
+.menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.title {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  background: linear-gradient(45deg, #00ff88, #ff3388, #3388ff, #ffaa00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.instructions {
+  font-size: 1rem;
+  margin-bottom: 30px;
+  line-height: 1.6;
+  color: #ccccff;
+  max-width: 500px;
+}
+
+.start-button {
+  font-size: 1.2rem;
+  padding: 12px 30px;
+  background: linear-gradient(45deg, #ff3388, #3388ff);
+  border: none;
+  border-radius: 25px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: transform 0.2s ease;
+  touch-action: manipulation;
+}
+
+.start-button:hover {
+  transform: scale(1.05);
+}
+
+.game-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.target {
+  position: absolute;
+  font-size: 2.5rem;
+  cursor: pointer;
+  z-index: 50;
+  animation: spawn 0.5s ease-out;
+  transition: transform 0.1s ease;
+  user-select: none;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ostrich-img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+}
+
+.ostrich-img-small {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+}
+
+.target:hover {
+  transform: scale(1.2);
+}
+
+.target-alien {
+  animation: spawn 0.5s ease-out, float 2s ease-in-out infinite;
+}
+
+.target-tiara {
+  animation: spawn 0.5s ease-out, sparkle 1.8s ease-in-out infinite;
+}
+
+.target-bat {
+  animation: spawn 0.5s ease-out, rotate 2s linear infinite;
+}
+
+@keyframes spawn {
+  from { 
+    transform: scale(0);
+    opacity: 0;
+  }
+  to { 
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { 
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  50% { 
+    transform: scale(1.1) rotate(10deg);
+    filter: brightness(1.5);
+  }
+}
+
+.floating-ostrich-container {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.floating-ostrich {
+  font-size: 2.2rem;
+  animation: ostrichFloat 3s ease-in-out;
+}
+
+.ostrich-message {
+  background: rgba(0, 0, 0, 0.9);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  animation: messageFloat 3s ease-in-out;
+  max-width: 320px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes ostrichFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes messageFloat {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.final-score {
+  font-size: 2rem;
+  margin: 15px 0;
+  color: #ffaa00;
+  font-weight: bold;
+}
+
+.end-message {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  color: #ccccff;
+  font-style: italic;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .app {
+    height: 100vh;
+    height: 100dvh;
+    height: -webkit-fill-available;
+  }
+  
+  .title {
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+  
+  .instructions {
+    font-size: 0.9rem;
+    padding: 0 15px;
+    margin-bottom: 25px;
+  }
+  
+  .target {
+    font-size: 2rem;
+    min-width: 50px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .hud {
+    top: max(10px, env(safe-area-inset-top));
+    left: 15px;
+    right: 15px;
+    font-size: 1rem;
+  }
+  
+  .floating-ostrich-container {
+    top: max(45px, calc(env(safe-area-inset-top) + 35px));
+  }
+  
+  .ostrich-message {
+    font-size: 0.7rem;
+    max-width: 220px;
+    padding: 4px 8px;
+  }
+  
+  .ostrich-img-small {
+    width: 46px;
+    height: 46px;
+  }
+  
+  .menu {
+    padding: 15px;
+  }
+  
+  .start-button {
+    font-size: 1rem;
+    padding: 10px 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+  }
+  
+  .instructions {
+    font-size: 0.8rem;
+    margin-bottom: 20px;
+  }
+  
+  .target {
+    font-size: 1.8rem;
+    min-width: 48px;
+    min-height: 48px;
+  }
+  
+  .floating-ostrich-container {
+    top: max(40px, calc(env(safe-area-inset-top) + 30px));
+  }
+  
+  .ostrich-message {
+    font-size: 0.8rem;
+    max-width: 250px;
+    padding: 6px 10px;
+  }
+  
+  .ostrich-img-small {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* iPhone and similar devices */
+@media (max-height: 700px) {
+  .title {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+  }
+  
+  .instructions {
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+  }
+  
+  .start-button {
+    font-size: 0.9rem;
+    padding: 8px 20px;
+  }
+}

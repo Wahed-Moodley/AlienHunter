@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod +x /mnt/c/dev/PersonalProjects/Picture/scripts/deploy.sh)",
+      "Bash(chmod +x /mnt/c/dev/PersonalProjects/Picture/scripts/infrastructure.sh)",
+      "WebSearch",
+      "Bash(npm start)",
+      "Bash(GENERATE_SOURCEMAP=false npm run build)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
